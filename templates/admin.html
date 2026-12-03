@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İç Ses — Yönetici Gözlem ve Uyum Paneli</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --bg-cream: #F9F7F2;
+            --card-white: #FFFFFF;
+            --sage-green: #5B7365;
+            --sage-dark: #3F5347;
+            --sage-light: #EBF0EC;
+            --sand-bg: #F5F1E8;
+            --sand-text: #7A6B53;
+            --text-dark: #2C332E;
+            --text-muted: #6E7871;
+            --border-soft: #E5E1D8;
+        }
+        body {
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(#e6e1d6 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 36px 20px 70px;
+        }
+        .panel-container {
+            max-width: 1020px;
+            margin: 0 auto;
+        }
+        .brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: var(--sage-green);
+            font-size: 2.3rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--card-white);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 16px rgba(44, 51, 46, 0.025);
+        }
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+        }
+        .stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--sage-dark);
+            line-height: 1.1;
+        }
+        .filter-bar {
+            background: var(--card-white);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .search-input {
+            background-color: #FCFBF9;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            min-width: 240px;
+            color: var(--text-dark);
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--sage-green);
+        }
+        .filter-btn {
+            border: 1px solid var(--border-soft);
+            background: #FCFBF9;
+            color: var(--text-muted);
+            border-radius: 20px;
+            padding: 6px 15px;
+            font-size: 0.83rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--sage-green);
+            color: #FFFFFF;
+            border-color: var(--sage-green);
+        }
+        .record-card {
+            background-color: var(--card-white);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 26px 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 26px rgba(44, 51, 46, 0.035);
+        }
+        .person-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+        .badge-sage {
+            background-color: var(--sage-light);
+            color: var(--sage-dark);
+            border: 1px solid #D3E0D7;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+        }
+        .badge-sand {
+            background-color: var(--sand-bg);
+            color: var(--sand-text);
+            border: 1px solid #E5DEC9;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+        }
+        .custom-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-soft);
+            padding-bottom: 14px;
+            margin-top: 18px;
+        }
+        .tab-trigger {
+            background: #FCFBF9;
+            border: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-trigger.active {
+            background: var(--sage-green);
+            color: #FFFFFF;
+            border-color: var(--sage-green);
+        }
+        .tab-pane-custom {
+            display: none;
+            margin-top: 16px;
+        }
+        .tab-pane-custom.active {
+            display: block;
+        }
+        .compat-box {
+            background-color: #F3F7F4;
+            border: 1px solid #CFE0D6;
+            border-left: 4px solid var(--sage-green);
+            border-radius: 14px;
+            padding: 20px 22px;
+        }
+        .compat-box h3 {
+            background-color: #FFFFFF;
+            border: 1px solid #CFE0D6;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 1.22rem !important;
+            color: #2F483B !important;
+            margin-bottom: 16px;
+        }
+        .general-box {
+            background-color: #FAF9F6;
+            border: 1px solid #EBE6DC;
+            border-radius: 14px;
+            padding: 20px 22px;
+        }
+        .box-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sage-dark);
+            margin-bottom: 12px;
+        }
+        .analysis-render {
+            font-size: 0.94rem;
+            line-height: 1.75;
+            color: var(--text-dark);
+        }
+        .analysis-render h1, .analysis-render h2, .analysis-render h3, .analysis-render strong {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--sage-dark);
+            font-size: 1.12rem;
+        }
+        .qa-item {
+            border-bottom: 1px solid #EDE9E0;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .qa-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .btn-natural {
+            background-color: var(--sage-green);
+            border: none;
+            color: #FFFFFF;
+            font-size: 0.85rem;
+            padding: 8px 18px;
+            border-radius: 10px;
+        }
+        .btn-natural:hover {
+            background-color: var(--sage-dark);
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+<div class="panel-container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="brand-title">İç Ses — Yönetici Gözlem Merkezi</h1>
+            <p class="text-muted small mb-0">Katılımcı karakter sentezleri ve sana özel arkadaşlık / evlilik uyum değerlendirmeleri</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Giriş Ekranı</a>
+            <a href="/logout" class="btn btn-sm btn-outline-danger rounded-pill px-3">Güvenli Çıkış</a>
+        </div>
+    </div>
+
+    {% set ns = namespace(completed=0, female=0, male=0) %}
+    {% for r in records %}
+        {% set g_str = (r.gender or '')|lower %}
+        {% if r.status == 'completed' or r.ai_analysis %}
+            {% set ns.completed = ns.completed + 1 %}
+        {% endif %}
+        {% if 'kadın' in g_str or 'kadin' in g_str %}
+            {% set ns.female = ns.female + 1 %}
+        {% else %}
+            {% set ns.male = ns.male + 1 %}
+        {% endif %}
+    {% endfor %}
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="stat-label">Toplam Kayıt</div>
+            <div class="stat-value">{{ records|length }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Tamamlanan Analiz</div>
+            <div class="stat-value">{{ ns.completed }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Kadın (Arkadaşlık)</div>
+            <div class="stat-value">{{ ns.female }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Erkek (Evlilik)</div>
+            <div class="stat-value">{{ ns.male }}</div>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="İsim veya şehir ara..." onkeyup="filterCards()">
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="filter-btn active" onclick="setGenderFilter('all', this)">Tümü</button>
+            <button type="button" class="filter-btn" onclick="setGenderFilter('female', this)">Kadınlar (Arkadaşlık)</button>
+            <button type="button" class="filter-btn" onclick="setGenderFilter('male', this)">Erkekler (Evlilik)</button>
+        </div>
+    </div>
+
+    {% if not records %}
+    <div class="record-card text-center py-5">
+        <p class="text-muted mb-0">Henüz kayıt bulunmuyor. Kullanıcı girişinden ilk testi başlattığında sonuçlar burada görünecek.</p>
+    </div>
+    {% endif %}
+
+    {% for r in records %}
+    {% set g_str = (r.gender or '')|lower %}
+    {% set is_female = ('kadın' in g_str or 'kadin' in g_str) %}
+    <div class="record-card person-card"
+         data-name="{{ (r.full_name or '')|lower }} {{ (r.birth_place or '')|lower }}"
+         data-gender="{{ 'female' if is_female else 'male' }}">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+            <div>
+                <div class="d-flex align-items-center gap-2">
+                    <h3 class="person-name">{{ r.full_name or 'İsimsiz Katılımcı' }}</h3>
+                    {% if r.status == 'completed' or r.ai_analysis %}
+                        <span class="badge-sage">Tamamlandı</span>
+                    {% else %}
+                        <span class="badge-sand">Test Yarım Kaldı</span>
+                    {% endif %}
+                </div>
+                <div class="text-muted small">
+                    {{ r.gender or '-' }} • Doğum: {{ r.birth_date or '-' }} {% if r.birth_time %}({{ r.birth_time }}){% endif %} • {{ r.birth_place or '-' }}
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                {% if r.astro_parsed and r.astro_parsed.gunes_burcu %}
+                    <span class="badge-sage">Güneş: {{ r.astro_parsed.gunes_burcu }}</span>
+                    <span class="badge-sage">Ay: {{ r.astro_parsed.ay_burcu }}</span>
+                    <span class="badge-sage">Yükselen: {{ r.astro_parsed.yukselen_burcu }}</span>
+                    <span class="badge-sand">{{ r.astro_parsed.baskin_element }}</span>
+                {% endif %}
+                <form action="/admin/delete/{{ r.id }}" method="post" onsubmit="return confirm('Bu kaydı silmek istediğine emin misin?');" style="margin:0;">
+                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2" title="Kaydı Sil">Sil</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="custom-tabs">
+            <button type="button" class="tab-trigger active" onclick="switchTab('{{ r.id }}', 'compat', this)">
+                {% if is_female %}
+                    Sana Özel: Arkadaşlık &amp; Sorunlar
+                {% else %}
+                    Sana Özel: Evlilik &amp; Sorunlar
+                {% endif %}
+            </button>
+            <button type="button" class="tab-trigger" onclick="switchTab('{{ r.id }}', 'general', this)">
+                Katılımcıya Görünen Analiz
+            </button>
+            <button type="button" class="tab-trigger" onclick="switchTab('{{ r.id }}', 'qa', this)">
+                18 Soru ve Seçimleri ({{ r.questions_parsed|length }})
+            </button>
+        </div>
+
+        <div class="tab-pane-custom active" id="pane_{{ r.id }}_compat">
+            <div class="compat-box">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div class="box-heading mb-0">
+                        {% if is_female %}
+                            Yakın Arkadaş Olabilir misiniz &amp; Yaşanacak Olası Sorunlar
+                        {% else %}
+                            Karı-Koca Olabilir misiniz &amp; Yaşanacak Olası Sorunlar
+                        {% endif %}
+                    </div>
+                    <form action="/admin/regenerate-compat/{{ r.id }}" method="post" style="margin:0;">
+                        <button type="submit" class="btn btn-sm btn-natural rounded-pill px-3">Analizi Yeniden Üret</button>
+                    </form>
+                </div>
+
+                {% if r.admin_compatibility %}
+                    <div class="analysis-render" id="compat_render_{{ r.id }}"></div>
+                    <textarea id="compat_raw_{{ r.id }}" style="display:none;">{{ r.admin_compatibility }}</textarea>
+                {% else %}
+                    <p class="text-muted small mb-0">Katılımcı testi tamamladığında sana özel uyum değerlendirmesi burada oluşacak.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="tab-pane-custom" id="pane_{{ r.id }}_general">
+            <div class="general-box">
+                <div class="box-heading">Katılımcı Ekranında Gösterilen Karakter Analizi</div>
+                {% if r.ai_analysis %}
+                    <div class="analysis-render" id="render_{{ r.id }}"></div>
+                    <textarea id="raw_{{ r.id }}" style="display:none;">{{ r.ai_analysis }}</textarea>
+                {% else %}
+                    <p class="text-muted small mb-0">Kullanıcı testi henüz tamamlamadı.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="tab-pane-custom" id="pane_{{ r.id }}_qa">
+            <div class="general-box">
+                <div class="box-heading">Kişiye Özel Üretilen Sorular ve Seçimleri</div>
+                {% for q in r.questions_parsed %}
+                <div class="qa-item">
+                    <div class="fw-semibold text-dark mb-1">{{ loop.index }}. {{ q.scenario }}</div>
+                    {% set q_key = "q_" ~ q.id %}
+                    {% set chosen_letter = r.answers_parsed.get(q_key, "") %}
+                    <div style="color: var(--sage-dark);">
+                        <strong>Seçimi:</strong>
+                        {% if chosen_letter and q.options and chosen_letter in q.options %}
+                            ({{ chosen_letter }}) {{ q.options[chosen_letter] }}
+                        {% elif chosen_letter %}
+                            {{ chosen_letter }}
+                        {% else %}
+                            Yanıtlanmadı
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <form action="/admin/note/{{ r.id }}" method="post" class="mt-3">
+            <div class="input-group input-group-sm">
+                <input type="text" name="note" class="form-control" style="background-color: #FAF9F6; border-color: #DCD6CB; border-radius: 10px 0 0 10px;" placeholder="Bu kişiyle ilgili kendi gözlem notunu kaydet..." value="{{ r.admin_notes or '' }}">
+                <button class="btn btn-natural" type="submit" style="border-radius: 0 10px 10px 0;">Notu Kaydet</button>
+            </div>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    document.querySelectorAll('textarea[id^="raw_"]').forEach(ta => {
+        const id = ta.id.replace('raw_', '');
+        const target = document.getElementById('render_' + id);
+        if (target) target.innerHTML = marked.parse(ta.value);
+    });
+
+    document.querySelectorAll('textarea[id^="compat_raw_"]').forEach(ta => {
+        const id = ta.id.replace('compat_raw_', '');
+        const target = document.getElementById('compat_render_' + id);
+        if (target) target.innerHTML = marked.parse(ta.value);
+    });
+
+    function switchTab(recordId, tabName, clickedBtn) {
+        const card = clickedBtn.closest('.record-card');
+        card.querySelectorAll('.tab-trigger').forEach(btn => btn.classList.remove('active'));
+        card.querySelectorAll('.tab-pane-custom').forEach(pane => pane.classList.remove('active'));
+
+        clickedBtn.classList.add('active');
+        document.getElementById(`pane_${recordId}_${tabName}`).classList.add('active');
+    }
+
+    let activeGender = 'all';
+
+    function setGenderFilter(gender, btn) {
+        activeGender = gender;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterCards();
+    }
+
+    function filterCards() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        document.querySelectorAll('.person-card').forEach(card => {
+            const nameMatch = card.dataset.name.includes(query);
+            const genderMatch = (activeGender === 'all' || card.dataset.gender === activeGender);
+            card.style.display = (nameMatch && genderMatch) ? 'block' : 'none';
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMetric — Kişilik ve Ruhsal Profil Analizi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f7f5f0;
+            background-image: radial-gradient(#e6e1d6 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #3d3a36;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 20px;
+        }
+        .card-box {
+            background-color: #ffffff;
+            border: 1px solid #e8e3d9;
+            border-radius: 20px;
+            padding: 2.8rem 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 12px 32px rgba(61, 58, 54, 0.06);
+        }
+        .brand-title {
+            font-family: 'Lora', serif;
+            color: #4a6b5d;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-style:italic;
+        }
+        .subtitle {
+            color: #78736a;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+        .form-label {
+            color: #57524b;
+            font-weight: 500;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+        .form-control, .form-select {
+            background-color: #faf9f6;
+            border: 1px solid #dcd6cb;
+            color: #3d3a36;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: #ffffff;
+            border-color: #6b8e7e;
+            box-shadow: 0 0 0 3px rgba(107, 142, 126, 0.15);
+            color: #3d3a36;
+        }
+        .form-control::placeholder {
+            color: #a8a298;
+        }
+        .btn-natural {
+            background-color: #5c7f70;
+            border: none;
+            color: #ffffff;
+            font-weight: 500;
+            padding: 13px;
+            border-radius: 12px;
+            font-size: 0.98rem;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .btn-natural:hover {
+            background-color: #4b695c;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+        .divider-line {
+            height: 1px;
+            background-color: #efece6;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-box">
+        <div class="text-center mb-3">
+            <h2 class="brand-title mb-2" font->İz Düşüm</h2>
+            <p class="subtitle mb-0">Size özel şekillenen içgörü ve karakter analizi.</p>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <form action="/start" method="post" id="startForm">
+            <div class="mb-3">
+                <label class="form-label">Adınız ve Soyadınız</label>
+                <input type="text" name="full_name" class="form-control" placeholder="Örn: Elif Sude Çiftçi" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Cinsiyetiniz</label>
+                <select name="gender" class="form-select" required>
+                    <option value="" disabled selected>Seçiniz...</option>
+                    <option value="Kadın">Kadın</option>
+                    <option value="Erkek">Erkek</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Doğum Tarihiniz</label>
+                    <input type="date" name="birth_date" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Doğum Saati <span class="text-muted fw-normal">(Opsiyonel)</span></label>
+                    <input type="time" name="birth_time" class="form-control">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Doğum Yeriniz (Şehir)</label>
+                <input type="text" name="birth_place" class="form-control" placeholder="Örn: Elazığ, Ankara" required>
+            </div>
+
+            <button type="submit" class="btn btn-natural w-100" id="submitBtn">
+                Analize Başla
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('startForm').addEventListener('submit', function() {
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = 'Size özel sorular hazırlanıyor, lütfen bekleyin...';
+        });
+    </script>
+</body>
+</html>

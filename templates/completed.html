@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kişisel Analiz Raporunuz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            background-color: #f7f5f0;
+            background-image: radial-gradient(#e6e1d6 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #3d3a36;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 40px 20px;
+        }
+        .report-box {
+            background-color: #ffffff;
+            border: 1px solid #e8e3d9;
+            border-radius: 20px;
+            padding: 3rem 2.8rem;
+            max-width: 740px;
+            margin: 0 auto;
+            box-shadow: 0 12px 32px rgba(61, 58, 54, 0.06);
+        }
+        .brand-title {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: #4a6b5d;
+            font-weight: 500;
+        }
+        .divider-line {
+            height: 1px;
+            background-color: #efece6;
+            margin: 1.8rem 0;
+        }
+        .analysis-content {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: #3d3a36;
+        }
+        .analysis-content h1, .analysis-content h2, .analysis-content h3, .analysis-content strong {
+            font-family: 'Lora', serif;
+            color: #3d594d;
+        }
+        .analysis-content p {
+            margin-bottom: 1.1rem;
+        }
+        .analysis-content ul {
+            padding-left: 1.3rem;
+            margin-bottom: 1.2rem;
+        }
+        .analysis-content li {
+            margin-bottom: 0.5rem;
+        }
+        .btn-outline-natural {
+            border: 1px solid #c7d3cd;
+            color: #4a6b5d;
+            background-color: #faf9f6;
+            border-radius: 12px;
+            padding: 10px 22px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .btn-outline-natural:hover {
+            background-color: #eef4f1;
+            color: #2f473d;
+        }
+    </style>
+</head>
+<body>
+    <div class="report-box">
+        <div class="text-center">
+            <span class="badge rounded-pill mb-2" style="background-color: #eef4f1; color: #4a6b5d; font-weight: 500; padding: 6px 14px;">
+                Kişisel Değerlendirme Tamamlandı
+            </span>
+            <h2 class="brand-title mt-1 mb-2">{{ full_name }} İçin İçgörü Raporu</h2>
+            <p class="text-muted small mb-0">
+                Doğum haritanızdaki element dengesi ve verdiğiniz tepkilerin sentezi aşağıda yer almaktadır.
+            </p>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <!-- Yapay zekanın ürettiği analiz metni burada düzenli şekilde gösterilecek -->
+        <div id="rendered-analysis" class="analysis-content"></div>
+        <textarea id="raw-analysis" style="display:none;">{{ analysis }}</textarea>
+
+        <div class="divider-line"></div>
+
+        <div class="text-center">
+            <a href="/" class="btn-outline-natural">Yeni Bir Test Başlat</a>
+        </div>
+    </div>
+
+    <script>
+        const rawText = document.getElementById('raw-analysis').value;
+        document.getElementById('rendered-analysis').innerHTML = marked.parse(rawText);
+    </script>
+</body>
+</html>
